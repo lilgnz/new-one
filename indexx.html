@@ -1,0 +1,527 @@
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#060608;--surface:#0d0d12;--surface2:#13131a;--surface3:#1a1a24;
+  --pomegranate:#e8294a;--pom2:#ff3d5a;--pom-glow:rgba(232,41,74,0.18);
+  --border:rgba(255,255,255,0.07);--border-h:rgba(232,41,74,0.35);
+  --text:#f0eef5;--muted:#6b6880;--muted2:#9896a8;
+}
+body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;line-height:1.6;}
+h1,h2,h3,.display{font-family:'Syne',sans-serif;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;}::-webkit-scrollbar-track{background:var(--bg);}::-webkit-scrollbar-thumb{background:var(--pomegranate);border-radius:2px;}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:1rem 2rem;display:flex;justify-content:space-between;align-items:center;background:rgba(6,6,8,0.7);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);}
+.nav-logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--text);letter-spacing:-.5px;}
+.nav-logo span{color:var(--pomegranate);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.82rem;font-weight:500;letter-spacing:.5px;transition:color .2s;}
+.nav-links a:hover{color:var(--text);}
+.nav-cta{background:var(--pomegranate);color:#fff;border:none;padding:.5rem 1.2rem;font-family:'DM Sans',sans-serif;font-size:.8rem;font-weight:500;cursor:pointer;border-radius:6px;transition:all .25s;letter-spacing:.3px;}
+.nav-cta:hover{background:var(--pom2);transform:translateY(-1px);box-shadow:0 8px 24px var(--pom-glow);}
+
+/* PAGE SYSTEM */
+.page{display:none;animation:pageIn .45s cubic-bezier(.22,1,.36,1) forwards;}
+.page.active{display:block;}
+@keyframes pageIn{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6rem 2rem 4rem;position:relative;overflow:hidden;}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 50% 0%,rgba(232,41,74,.12),transparent 70%),radial-gradient(ellipse 40% 30% at 80% 80%,rgba(100,60,255,.07),transparent);}
+.hero-noise{position:absolute;inset:0;opacity:.025;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px;}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,41,74,.1);border:1px solid rgba(232,41,74,.25);padding:.35rem 1rem;border-radius:100px;font-size:.72rem;font-weight:500;color:var(--pomegranate);letter-spacing:.5px;margin-bottom:2rem;animation:fadeUp .6s ease both;}
+.hero-badge::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--pomegranate);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+.hero h1{font-size:clamp(2.8rem,7vw,5.5rem);font-weight:800;line-height:1.0;letter-spacing:-2px;margin-bottom:1.5rem;animation:fadeUp .7s .1s ease both;}
+.hero h1 .grad{background:linear-gradient(135deg,#fff 40%,var(--pomegranate));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero-sub{font-size:1rem;color:var(--muted2);max-width:520px;line-height:1.8;margin-bottom:2.5rem;animation:fadeUp .7s .2s ease both;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;animation:fadeUp .7s .3s ease both;}
+.btn-primary{background:var(--pomegranate);color:#fff;border:none;padding:.75rem 2rem;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;border-radius:8px;transition:all .3s;letter-spacing:.2px;position:relative;overflow:hidden;}
+.btn-primary::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.15),transparent);opacity:0;transition:opacity .3s;}
+.btn-primary:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 16px 40px var(--pom-glow);background:var(--pom2);}
+.btn-primary:hover::after{opacity:1;}
+.btn-secondary{background:transparent;color:var(--text);border:1px solid var(--border);padding:.75rem 2rem;font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:500;cursor:pointer;border-radius:8px;transition:all .3s;}
+.btn-secondary:hover{border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.04);transform:translateY(-2px);}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:.3;animation:fadeUp 1s .8s ease both;}
+.hero-scroll span{font-size:.65rem;letter-spacing:3px;text-transform:uppercase;}
+.scroll-dot{width:1px;height:40px;background:linear-gradient(to bottom,var(--text),transparent);animation:scrollAnim 2.5s ease-in-out infinite;}
+@keyframes scrollAnim{0%,100%{opacity:.3;transform:scaleY(1);}50%{opacity:.9;transform:scaleY(.5);}}
+
+/* SECTION */
+.section{padding:5rem 2rem;max-width:1080px;margin:0 auto;}
+.section-label{font-size:.68rem;letter-spacing:3px;text-transform:uppercase;color:var(--pomegranate);font-weight:600;margin-bottom:.8rem;display:flex;align-items:center;gap:.6rem;}
+.section-label::after{content:'';flex:0 0 30px;height:1px;background:var(--pomegranate);opacity:.5;}
+.section-title{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;letter-spacing:-1px;margin-bottom:.6rem;}
+.section-desc{color:var(--muted2);font-size:.9rem;max-width:500px;margin-bottom:3rem;}
+
+/* BENTO GRID */
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-template-rows:auto;gap:1rem;}
+.bcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.8rem;position:relative;overflow:hidden;transition:all .35s cubic-bezier(.22,1,.36,1);cursor:pointer;}
+.bcard::before{content:'';position:absolute;inset:0;border-radius:16px;background:radial-gradient(circle at var(--mx,50%) var(--my,50%),var(--pom-glow),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none;}
+.bcard:hover{border-color:var(--border-h);transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.4),0 0 0 1px var(--border-h);}
+.bcard:hover::before{opacity:1;}
+.bcard.span-8{grid-column:span 8;}
+.bcard.span-4{grid-column:span 4;}
+.bcard.span-6{grid-column:span 6;}
+.bcard.span-12{grid-column:span 12;}
+.bcard.span-3{grid-column:span 3;}
+.card-tag{display:inline-block;font-size:.62rem;letter-spacing:2px;text-transform:uppercase;color:var(--pomegranate);background:rgba(232,41,74,.1);border:1px solid rgba(232,41,74,.2);padding:.2rem .7rem;border-radius:100px;margin-bottom:1rem;}
+.card-title{font-family:'Syne',sans-serif;font-size:1.2rem;font-weight:700;margin-bottom:.5rem;letter-spacing:-.3px;}
+.card-desc{font-size:.8rem;color:var(--muted2);line-height:1.7;}
+.card-visual{width:100%;height:140px;border-radius:10px;margin-bottom:1.2rem;position:relative;overflow:hidden;}
+.card-visual-inner{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;}
+.card-arrow{position:absolute;top:1.5rem;right:1.5rem;width:32px;height:32px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;opacity:0;transition:all .3s;}
+.bcard:hover .card-arrow{opacity:1;border-color:rgba(232,41,74,.4);}
+.card-arrow svg{width:14px;height:14px;stroke:var(--pomegranate);fill:none;}
+
+/* TECH PILLS */
+.tech-list{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem;}
+.tech-pill{font-size:.65rem;letter-spacing:.5px;padding:.25rem .8rem;background:rgba(255,255,255,.05);border:1px solid var(--border);border-radius:100px;color:var(--muted2);font-weight:500;}
+
+/* STATS row */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;}
+.stat-item{text-align:center;padding:1.5rem;background:var(--surface);border:1px solid var(--border);border-radius:12px;}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--text);line-height:1;}
+.stat-num span{color:var(--pomegranate);}
+.stat-label{font-size:.72rem;color:var(--muted);margin-top:.4rem;letter-spacing:.5px;}
+
+/* PROJECT DETAIL */
+.detail-page{max-width:900px;margin:0 auto;padding:6rem 2rem 4rem;}
+.back-btn{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted2);font-size:.82rem;background:none;border:1px solid var(--border);padding:.5rem 1.1rem;border-radius:8px;cursor:pointer;margin-bottom:3rem;transition:all .3s;font-family:'DM Sans',sans-serif;}
+.back-btn:hover{color:var(--text);border-color:rgba(255,255,255,.2);background:rgba(255,255,255,.04);transform:translateX(-3px);}
+.back-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;transition:transform .3s;}
+.back-btn:hover svg{transform:translateX(-2px);}
+.detail-hero-img{width:100%;height:340px;border-radius:20px;overflow:hidden;margin-bottom:3rem;border:1px solid var(--border);position:relative;}
+.detail-hero-img-inner{position:absolute;inset:0;}
+.detail-header{margin-bottom:3rem;}
+.detail-tag{display:inline-block;font-size:.65rem;letter-spacing:2px;text-transform:uppercase;color:var(--pomegranate);margin-bottom:.8rem;}
+.detail-title{font-size:clamp(2rem,5vw,3.5rem);font-weight:800;letter-spacing:-1.5px;line-height:1.1;margin-bottom:1rem;}
+.detail-desc{color:var(--muted2);font-size:.95rem;line-height:1.9;max-width:600px;}
+.detail-grid{display:grid;grid-template-columns:1fr 320px;gap:2.5rem;margin-top:2.5rem;}
+.detail-specs{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:1.8rem;}
+.spec-title{font-family:'Syne',sans-serif;font-size:.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem;}
+.spec-row{display:flex;justify-content:space-between;align-items:center;padding:.75rem 0;border-bottom:1px solid var(--border);font-size:.82rem;}
+.spec-row:last-child{border-bottom:none;}
+.spec-key{color:var(--muted2);}
+.spec-val{color:var(--text);font-weight:500;text-align:right;}
+.detail-body h3{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;margin-bottom:.8rem;letter-spacing:-.3px;}
+.detail-body p{color:var(--muted2);font-size:.88rem;line-height:1.9;margin-bottom:1.5rem;}
+.detail-btns{display:flex;gap:1rem;margin-top:2rem;flex-wrap:wrap;}
+
+/* GLASSMORPHISM card variant */
+.glass-card{background:rgba(255,255,255,.03);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);}
+
+/* SCROLL REVEAL */
+.sr{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease;}
+.sr.in{opacity:1;transform:none;}
+.sr-delay-1{transition-delay:.1s;}
+.sr-delay-2{transition-delay:.2s;}
+.sr-delay-3{transition-delay:.3s;}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:none;}}
+
+/* GRADIENT visuals for cards */
+.vis-web{background:linear-gradient(135deg,#0d0d18,#1a1028);display:flex;align-items:center;justify-content:center;}
+.vis-vid{background:linear-gradient(135deg,#120d0d,#2a1010);display:flex;align-items:center;justify-content:center;}
+.vis-auto{background:linear-gradient(135deg,#0a120d,#101e12);display:flex;align-items:center;justify-content:center;}
+.vis-dsa{background:linear-gradient(135deg,#0d1220,#0a1430);display:flex;align-items:center;justify-content:center;}
+
+@media(max-width:700px){
+  .bcard.span-8,.bcard.span-4,.bcard.span-6,.bcard.span-3{grid-column:span 12;}
+  .detail-grid{grid-template-columns:1fr;}
+  nav .nav-links{display:none;}
+}
+</style>
+
+<nav>
+  <div class="nav-logo">GY<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#">About</a></li>
+    <li><a href="#">Work</a></li>
+    <li><a href="#">Skills</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="showPage('contact-hint')">Hire Me</button>
+</nav>
+
+<!-- MAIN PAGE -->
+<div class="page active" id="page-main">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-noise"></div>
+    <div class="hero-badge">Available for Projects</div>
+    <h1>Building <span class="grad">Digital</span><br>Experiences<br>That Convert</h1>
+    <p class="hero-sub">I'm Gnanesh — a developer and creative who fuses precise code with bold visual design. Every pixel, every line, intentional.</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="scrollToWork()">View My Work</button>
+      <button class="btn-secondary" onclick="showPage('page-contact')">Let's Talk →</button>
+    </div>
+    <div class="hero-scroll"><span>Scroll</span><div class="scroll-dot"></div></div>
+  </section>
+
+  <!-- SERVICES BENTO -->
+  <div class="section" id="work-section">
+    <div class="section-label">Services</div>
+    <h2 class="section-title sr">What I Build</h2>
+    <p class="section-desc sr sr-delay-1">A focused set of skills applied with maximum intentionality.</p>
+    <div class="bento">
+      <div class="bcard span-8 sr" onclick="showProject('web')">
+        <div class="card-arrow"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+        <div class="card-visual vis-web">
+          <svg width="120" height="60" viewBox="0 0 120 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="10" y="10" width="100" height="40" rx="4" stroke="rgba(232,41,74,0.4)" stroke-width="1"/>
+            <rect x="10" y="10" width="100" height="8" rx="4" fill="rgba(232,41,74,0.08)"/>
+            <circle cx="17" cy="14" r="2" fill="rgba(232,41,74,0.5)"/>
+            <circle cx="24" cy="14" r="2" fill="rgba(255,180,0,0.4)"/>
+            <circle cx="31" cy="14" r="2" fill="rgba(50,200,100,0.4)"/>
+            <rect x="18" y="24" width="30" height="3" rx="1.5" fill="rgba(255,255,255,0.15)"/>
+            <rect x="18" y="31" width="50" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
+            <rect x="18" y="37" width="40" height="2" rx="1" fill="rgba(255,255,255,0.07)"/>
+            <rect x="76" y="22" width="24" height="14" rx="3" fill="rgba(232,41,74,0.15)" stroke="rgba(232,41,74,0.3)" stroke-width=".5"/>
+          </svg>
+        </div>
+        <div class="card-tag">Development</div>
+        <div class="card-title">Web Development</div>
+        <div class="card-desc">Modern, responsive websites built for performance and impact. React, Next.js, and beyond.</div>
+        <div class="tech-list">
+          <span class="tech-pill">HTML/CSS</span><span class="tech-pill">React</span><span class="tech-pill">Next.js</span><span class="tech-pill">Tailwind</span>
+        </div>
+      </div>
+      <div class="bcard span-4 sr sr-delay-1" onclick="showProject('video')">
+        <div class="card-arrow"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+        <div class="card-visual vis-vid">
+          <svg width="70" height="50" viewBox="0 0 70 50" fill="none">
+            <rect x="5" y="8" width="45" height="34" rx="4" stroke="rgba(232,41,74,0.4)" stroke-width="1"/>
+            <polygon points="22,18 22,32 35,25" fill="rgba(232,41,74,0.6)"/>
+            <polygon points="55,14 55,22 65,18" fill="rgba(232,41,74,0.3)"/>
+            <polygon points="55,28 55,36 65,32" fill="rgba(232,41,74,0.3)"/>
+          </svg>
+        </div>
+        <div class="card-tag">Media</div>
+        <div class="card-title">Video Editing</div>
+        <div class="card-desc">Cinematic storytelling. Premiere Pro mastery.</div>
+        <div class="tech-list"><span class="tech-pill">Premiere Pro</span><span class="tech-pill">After Effects</span></div>
+      </div>
+      <div class="bcard span-4 sr sr-delay-2" onclick="showProject('auto')">
+        <div class="card-arrow"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+        <div class="card-visual vis-auto">
+          <svg width="70" height="50" viewBox="0 0 70 50" fill="none">
+            <circle cx="35" cy="25" r="14" stroke="rgba(50,200,100,0.3)" stroke-width="1" stroke-dasharray="4 3"/>
+            <circle cx="35" cy="25" r="7" fill="rgba(50,200,100,0.15)" stroke="rgba(50,200,100,0.4)" stroke-width="1"/>
+            <path d="M20 25 Q35 10 50 25 Q35 40 20 25Z" stroke="rgba(50,200,100,0.2)" stroke-width=".5" fill="none"/>
+          </svg>
+        </div>
+        <div class="card-tag">Automation</div>
+        <div class="card-title">Automation</div>
+        <div class="card-desc">Python scripts & smart tools that save hours.</div>
+        <div class="tech-list"><span class="tech-pill">Python</span><span class="tech-pill">Scripting</span></div>
+      </div>
+      <div class="bcard span-8 sr sr-delay-1" onclick="showProject('dsa')">
+        <div class="card-arrow"><svg viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></div>
+        <div class="card-visual vis-dsa">
+          <svg width="180" height="60" viewBox="0 0 180 60" fill="none">
+            <circle cx="30" cy="30" r="8" fill="rgba(100,60,255,0.2)" stroke="rgba(100,60,255,0.5)" stroke-width="1"/>
+            <circle cx="75" cy="15" r="8" fill="rgba(100,60,255,0.2)" stroke="rgba(100,60,255,0.5)" stroke-width="1"/>
+            <circle cx="75" cy="45" r="8" fill="rgba(100,60,255,0.2)" stroke="rgba(100,60,255,0.5)" stroke-width="1"/>
+            <circle cx="130" cy="30" r="8" fill="rgba(232,41,74,0.2)" stroke="rgba(232,41,74,0.5)" stroke-width="1"/>
+            <circle cx="160" cy="15" r="6" fill="rgba(232,41,74,0.1)" stroke="rgba(232,41,74,0.3)" stroke-width="1"/>
+            <circle cx="160" cy="45" r="6" fill="rgba(232,41,74,0.1)" stroke="rgba(232,41,74,0.3)" stroke-width="1"/>
+            <line x1="38" y1="26" x2="67" y2="18" stroke="rgba(100,60,255,0.3)" stroke-width=".8"/>
+            <line x1="38" y1="34" x2="67" y2="42" stroke="rgba(100,60,255,0.3)" stroke-width=".8"/>
+            <line x1="83" y1="15" x2="122" y2="27" stroke="rgba(150,100,255,0.25)" stroke-width=".8"/>
+            <line x1="83" y1="45" x2="122" y2="33" stroke="rgba(150,100,255,0.25)" stroke-width=".8"/>
+            <line x1="138" y1="25" x2="154" y2="19" stroke="rgba(232,41,74,0.3)" stroke-width=".8"/>
+            <line x1="138" y1="35" x2="154" y2="41" stroke="rgba(232,41,74,0.3)" stroke-width=".8"/>
+          </svg>
+        </div>
+        <div class="card-tag">Computer Science</div>
+        <div class="card-title">Data Structures & Algorithms</div>
+        <div class="card-desc">Algorithmic thinking and problem-solving applied to efficient, scalable solutions. Java + Python foundations.</div>
+        <div class="tech-list"><span class="tech-pill">Java</span><span class="tech-pill">Python</span><span class="tech-pill">DSA</span><span class="tech-pill">LeetCode</span></div>
+      </div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-row">
+      <div class="stat-item sr"><div class="stat-num">7<span>+</span></div><div class="stat-label">Core Skills</div></div>
+      <div class="stat-item sr sr-delay-1"><div class="stat-num">3</div><div class="stat-label">Service Areas</div></div>
+      <div class="stat-item sr sr-delay-2"><div class="stat-num">∞</div><div class="stat-label">Drive to Build</div></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- PROJECT: WEB -->
+<div class="page" id="page-web">
+  <div class="detail-page">
+    <button class="back-btn" onclick="showPage('page-main')">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+      Back to Work
+    </button>
+    <div class="detail-hero-img">
+      <div class="detail-hero-img-inner" style="background:linear-gradient(135deg,#0a0a18 0%,#12102a 40%,#1a0d1a 100%);">
+        <svg width="300" height="160" viewBox="0 0 300 160" fill="none">
+          <rect x="30" y="25" width="240" height="110" rx="8" stroke="rgba(232,41,74,0.3)" stroke-width="1"/>
+          <rect x="30" y="25" width="240" height="20" rx="8" fill="rgba(232,41,74,0.06)"/>
+          <circle cx="44" cy="35" r="4" fill="rgba(232,41,74,0.5)"/>
+          <circle cx="56" cy="35" r="4" fill="rgba(255,180,0,0.4)"/>
+          <circle cx="68" cy="35" r="4" fill="rgba(50,200,100,0.4)"/>
+          <rect x="44" y="56" width="80" height="6" rx="3" fill="rgba(255,255,255,0.2)"/>
+          <rect x="44" y="68" width="140" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
+          <rect x="44" y="78" width="110" height="4" rx="2" fill="rgba(255,255,255,0.08)"/>
+          <rect x="44" y="95" width="60" height="22" rx="5" fill="rgba(232,41,74,0.25)" stroke="rgba(232,41,74,0.5)" stroke-width=".8"/>
+          <rect x="180" y="52" width="70" height="60" rx="6" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width=".5"/>
+          <rect x="188" y="62" width="54" height="30" rx="3" fill="rgba(232,41,74,0.08)"/>
+        </svg>
+      </div>
+    </div>
+    <div class="detail-header">
+      <div class="detail-tag">Web Development</div>
+      <h1 class="detail-title">Modern Web<br>Development</h1>
+      <p class="detail-desc">Building fast, accessible, and visually stunning websites. Every project is approached as a product — with clear goals, refined UX, and clean code.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-body">
+        <h3>The Approach</h3>
+        <p>I start with structure — semantic HTML and mobile-first CSS, then layer interactivity and animation. Every component is built to be reusable and maintainable.</p>
+        <h3>Tools & Stack</h3>
+        <p>HTML, CSS, React, Tailwind CSS, and Next.js form the foundation. For motion, Framer Motion. For deployment, Vercel.</p>
+        <div class="tech-list">
+          <span class="tech-pill">HTML</span><span class="tech-pill">CSS</span><span class="tech-pill">React</span>
+          <span class="tech-pill">Next.js</span><span class="tech-pill">Tailwind CSS</span><span class="tech-pill">Framer Motion</span>
+        </div>
+        <div class="detail-btns">
+          <button class="btn-primary" onclick="showPage('page-contact')">Start a Project</button>
+        </div>
+      </div>
+      <div class="detail-specs">
+        <div class="spec-title">Technical Specs</div>
+        <div class="spec-row"><span class="spec-key">Framework</span><span class="spec-val">Next.js 14</span></div>
+        <div class="spec-row"><span class="spec-key">Styling</span><span class="spec-val">Tailwind CSS</span></div>
+        <div class="spec-row"><span class="spec-key">Animation</span><span class="spec-val">Framer Motion</span></div>
+        <div class="spec-row"><span class="spec-key">Deploy</span><span class="spec-val">Vercel</span></div>
+        <div class="spec-row"><span class="spec-key">Performance</span><span class="spec-val">100 Lighthouse</span></div>
+        <div class="spec-row"><span class="spec-key">Type</span><span class="spec-val">Responsive</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT: VIDEO -->
+<div class="page" id="page-video">
+  <div class="detail-page">
+    <button class="back-btn" onclick="showPage('page-main')">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Work
+    </button>
+    <div class="detail-hero-img">
+      <div class="detail-hero-img-inner" style="background:linear-gradient(135deg,#150808,#2a1010,#1a0808);">
+        <svg width="200" height="120" viewBox="0 0 200 120" fill="none">
+          <rect x="20" y="20" width="110" height="80" rx="6" stroke="rgba(232,41,74,0.4)" stroke-width="1"/>
+          <polygon points="55,48 55,72 80,60" fill="rgba(232,41,74,0.7)"/>
+          <rect x="20" y="90" width="110" height="4" rx="2" fill="rgba(255,255,255,0.06)"/>
+          <rect x="20" y="90" width="70" height="4" rx="2" fill="rgba(232,41,74,0.4)"/>
+          <rect x="145" y="25" width="40" height="20" rx="3" fill="rgba(232,41,74,0.1)" stroke="rgba(232,41,74,0.25)" stroke-width=".5"/>
+          <rect x="145" y="52" width="40" height="20" rx="3" fill="rgba(232,41,74,0.1)" stroke="rgba(232,41,74,0.25)" stroke-width=".5"/>
+          <rect x="145" y="79" width="40" height="20" rx="3" fill="rgba(232,41,74,0.1)" stroke="rgba(232,41,74,0.25)" stroke-width=".5"/>
+        </svg>
+      </div>
+    </div>
+    <div class="detail-header">
+      <div class="detail-tag">Media Production</div>
+      <h1 class="detail-title">Video Editing &<br>Storytelling</h1>
+      <p class="detail-desc">Cinematic storytelling through precision editing. Rhythm, pacing, color — the invisible craft that makes audiences feel something.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-body">
+        <h3>The Craft</h3>
+        <p>Great video editing is invisible. The cuts, the color grade, the audio mix — when done right, the viewer just feels the story. I obsess over every frame.</p>
+        <div class="tech-list"><span class="tech-pill">Premiere Pro</span><span class="tech-pill">After Effects</span><span class="tech-pill">Color Grading</span></div>
+        <div class="detail-btns"><button class="btn-primary" onclick="showPage('page-contact')">Discuss a Project</button></div>
+      </div>
+      <div class="detail-specs">
+        <div class="spec-title">Technical Specs</div>
+        <div class="spec-row"><span class="spec-key">Primary Tool</span><span class="spec-val">Premiere Pro</span></div>
+        <div class="spec-row"><span class="spec-key">Motion</span><span class="spec-val">After Effects</span></div>
+        <div class="spec-row"><span class="spec-key">Output</span><span class="spec-val">Up to 4K</span></div>
+        <div class="spec-row"><span class="spec-key">Color</span><span class="spec-val">Lumetri / LUTs</span></div>
+        <div class="spec-row"><span class="spec-key">Turnaround</span><span class="spec-val">Project-based</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT: AUTO -->
+<div class="page" id="page-auto">
+  <div class="detail-page">
+    <button class="back-btn" onclick="showPage('page-main')">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Work
+    </button>
+    <div class="detail-hero-img">
+      <div class="detail-hero-img-inner" style="background:linear-gradient(135deg,#050e08,#0a1c10,#0d2010);">
+        <svg width="220" height="120" viewBox="0 0 220 120" fill="none">
+          <rect x="30" y="20" width="160" height="80" rx="6" fill="rgba(0,0,0,0.4)" stroke="rgba(50,200,100,0.2)" stroke-width="1"/>
+          <text x="42" y="42" font-family="monospace" font-size="9" fill="rgba(50,200,100,0.7)">def automate():</text>
+          <text x="52" y="56" font-family="monospace" font-size="9" fill="rgba(50,200,100,0.5)">  tasks = load()</text>
+          <text x="52" y="69" font-family="monospace" font-size="9" fill="rgba(50,200,100,0.5)">  run(tasks)</text>
+          <text x="42" y="84" font-family="monospace" font-size="9" fill="rgba(232,41,74,0.6)">automate() ✓</text>
+        </svg>
+      </div>
+    </div>
+    <div class="detail-header">
+      <div class="detail-tag">Automation</div>
+      <h1 class="detail-title">Smart Automation<br>Solutions</h1>
+      <p class="detail-desc">Scripts and tools that eliminate repetitive work. Python-powered workflows that run while you sleep.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-body">
+        <h3>The Philosophy</h3>
+        <p>If you're doing the same task more than three times, it should be automated. I build targeted scripts that integrate with existing tools and workflows.</p>
+        <div class="tech-list"><span class="tech-pill">Python</span><span class="tech-pill">Shell Scripting</span><span class="tech-pill">APIs</span></div>
+        <div class="detail-btns"><button class="btn-primary" onclick="showPage('page-contact')">Let's Automate</button></div>
+      </div>
+      <div class="detail-specs">
+        <div class="spec-title">Technical Specs</div>
+        <div class="spec-row"><span class="spec-key">Language</span><span class="spec-val">Python 3.x</span></div>
+        <div class="spec-row"><span class="spec-key">Integrations</span><span class="spec-val">REST APIs</span></div>
+        <div class="spec-row"><span class="spec-key">Scheduling</span><span class="spec-val">Cron / Task</span></div>
+        <div class="spec-row"><span class="spec-key">Delivery</span><span class="spec-val">Script + Docs</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROJECT: DSA -->
+<div class="page" id="page-dsa">
+  <div class="detail-page">
+    <button class="back-btn" onclick="showPage('page-main')">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back to Work
+    </button>
+    <div class="detail-hero-img">
+      <div class="detail-hero-img-inner" style="background:linear-gradient(135deg,#060814,#0d1030,#0a0c20);">
+        <svg width="260" height="130" viewBox="0 0 260 130" fill="none">
+          <circle cx="50" cy="65" r="12" fill="rgba(100,60,255,0.2)" stroke="rgba(100,60,255,0.5)" stroke-width="1.5"/>
+          <circle cx="105" cy="35" r="10" fill="rgba(100,60,255,0.2)" stroke="rgba(100,60,255,0.4)" stroke-width="1"/>
+          <circle cx="105" cy="95" r="10" fill="rgba(100,60,255,0.2)" stroke="rgba(100,60,255,0.4)" stroke-width="1"/>
+          <circle cx="170" cy="50" r="10" fill="rgba(232,41,74,0.2)" stroke="rgba(232,41,74,0.5)" stroke-width="1"/>
+          <circle cx="170" cy="80" r="10" fill="rgba(232,41,74,0.2)" stroke="rgba(232,41,74,0.5)" stroke-width="1"/>
+          <circle cx="220" cy="65" r="12" fill="rgba(232,41,74,0.15)" stroke="rgba(232,41,74,0.4)" stroke-width="1.5"/>
+          <line x1="62" y1="58" x2="95" y2="40" stroke="rgba(150,100,255,0.4)" stroke-width="1"/>
+          <line x1="62" y1="72" x2="95" y2="90" stroke="rgba(150,100,255,0.4)" stroke-width="1"/>
+          <line x1="115" y1="38" x2="160" y2="48" stroke="rgba(180,120,255,0.3)" stroke-width="1"/>
+          <line x1="115" y1="92" x2="160" y2="78" stroke="rgba(180,120,255,0.3)" stroke-width="1"/>
+          <line x1="180" y1="54" x2="208" y2="60" stroke="rgba(232,41,74,0.3)" stroke-width="1"/>
+          <line x1="180" y1="76" x2="208" y2="70" stroke="rgba(232,41,74,0.3)" stroke-width="1"/>
+        </svg>
+      </div>
+    </div>
+    <div class="detail-header">
+      <div class="detail-tag">Computer Science</div>
+      <h1 class="detail-title">Data Structures<br>& Algorithms</h1>
+      <p class="detail-desc">Algorithmic thinking is how I approach every problem — not just code. DSA is the foundation that makes every system I build efficient and scalable.</p>
+    </div>
+    <div class="detail-grid">
+      <div class="detail-body">
+        <h3>The Mindset</h3>
+        <p>Understanding complexity — O(n), O(log n) — changes how you write code. I build with efficiency in mind from the first line.</p>
+        <div class="tech-list"><span class="tech-pill">Java</span><span class="tech-pill">Python</span><span class="tech-pill">Graphs</span><span class="tech-pill">Dynamic Programming</span></div>
+        <div class="detail-btns"><button class="btn-primary" onclick="showPage('page-contact')">Collaborate</button></div>
+      </div>
+      <div class="detail-specs">
+        <div class="spec-title">Focus Areas</div>
+        <div class="spec-row"><span class="spec-key">Languages</span><span class="spec-val">Java, Python</span></div>
+        <div class="spec-row"><span class="spec-key">Topics</span><span class="spec-val">Trees, Graphs</span></div>
+        <div class="spec-row"><span class="spec-key">Patterns</span><span class="spec-val">DP, Greedy</span></div>
+        <div class="spec-row"><span class="spec-key">Practice</span><span class="spec-val">LeetCode</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CONTACT PAGE -->
+<div class="page" id="page-contact">
+  <div class="section" style="padding-top:7rem;max-width:600px;">
+    <button class="back-btn" onclick="showPage('page-main')">
+      <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>Back
+    </button>
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's Build<br><span style="color:var(--pomegranate)">Something.</span></h2>
+    <p style="color:var(--muted2);font-size:.9rem;margin-bottom:2.5rem;line-height:1.9;">Ready to collaborate or just want to say hi? Every great project starts with a message.</p>
+    <div style="display:flex;flex-direction:column;gap:1rem;">
+      <a href="mailto:gnaneshmanmade@gmail.com" class="bcard" style="text-decoration:none;display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="var(--pomegranate)" fill="none" stroke-width="1.5"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="2,4 12,13 22,4"/></svg>
+        <div><div style="font-size:.65rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:.2rem;">Email</div><div style="font-size:.88rem;color:var(--text);">gnaneshmanmade@gmail.com</div></div>
+      </a>
+      <a href="tel:+919390294709" class="bcard" style="text-decoration:none;display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="var(--pomegranate)" fill="none" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.81a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <div><div style="font-size:.65rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:.2rem;">Phone</div><div style="font-size:.88rem;color:var(--text);">+91 9390294709</div></div>
+      </a>
+      <a href="https://linkedin.com/in/sunny-gnanesh-4931a8341" target="_blank" class="bcard" style="text-decoration:none;display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="var(--pomegranate)" fill="none" stroke-width="1.5"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        <div><div style="font-size:.65rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:.2rem;">LinkedIn</div><div style="font-size:.88rem;color:var(--text);">sunny-gnanesh-4931a8341</div></div>
+      </a>
+      <a href="https://instagram.com/sunny_gnanesh" target="_blank" class="bcard" style="text-decoration:none;display:flex;align-items:center;gap:1rem;padding:1.2rem 1.5rem;">
+        <svg width="20" height="20" viewBox="0 0 24 24" stroke="var(--pomegranate)" fill="none" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+        <div><div style="font-size:.65rem;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-bottom:.2rem;">Instagram</div><div style="font-size:.88rem;color:var(--text);">@sunny_gnanesh</div></div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+function showPage(id){
+  if(id==='contact-hint'){id='page-contact';}
+  document.querySelectorAll('.page').forEach(p=>{p.classList.remove('active');});
+  const t=document.getElementById(id);
+  if(t){t.classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}
+  initSR();
+}
+function showProject(type){
+  const map={web:'page-web',video:'page-video',auto:'page-auto',dsa:'page-dsa'};
+  showPage(map[type]||'page-main');
+}
+function scrollToWork(){
+  const el=document.getElementById('work-section');
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+
+// SCROLL REVEAL
+function initSR(){
+  const els=document.querySelectorAll('.sr:not(.in)');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');});
+  },{threshold:.12});
+  els.forEach(el=>obs.observe(el));
+  // auto-reveal visible
+  setTimeout(()=>{
+    document.querySelectorAll('.sr').forEach(el=>{
+      const r=el.getBoundingClientRect();
+      if(r.top<window.innerHeight)el.classList.add('in');
+    });
+  },80);
+}
+initSR();
+
+// GLOW FOLLOW on bento cards
+document.querySelectorAll('.bcard').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width)*100;
+    const y=((e.clientY-r.top)/r.height)*100;
+    card.style.setProperty('--mx',x+'%');
+    card.style.setProperty('--my',y+'%');
+  });
+});
+
+// Scroll on main page triggers reveal
+document.querySelectorAll('.page').forEach(p=>{
+  p.addEventListener('scroll',initSR);
+});
+window.addEventListener('scroll',initSR);
+</script>
